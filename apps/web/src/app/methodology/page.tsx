@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SourceAttribution from "@/components/SourceAttribution";
 
 export const metadata: Metadata = { title: "Methodology and sources" };
 
@@ -10,7 +11,7 @@ export default function MethodologyPage() {
         <h1>Show the evidence and its limits.</h1>
         <p>
           The first implementation is a free-source, non-commercial prototype.
-          The app does not yet publish a Stream Index score or claim complete,
+          The app does not yet publish a Worth It score or claim complete,
           real-time streaming availability.
         </p>
       </header>
@@ -53,7 +54,7 @@ export default function MethodologyPage() {
         <p>
           A defensible catalogue mean needs a complete, deduplicated snapshot
           for one exact country, provider, offer, format, and genre scope. The
-          current browser fetches one live source page at a time and labels its
+          current browser fetches one source page on demand and labels its
           pagination limits. Averaging that page would create a biased and
           incomplete platform score. The ranking calculation stays unpublished
           until collection completeness, source rights, and an eligibility
@@ -81,6 +82,15 @@ export default function MethodologyPage() {
         <p>
           Read the <a href="https://developer.themoviedb.org/docs/faq" target="_blank" rel="noreferrer">TMDB API FAQ</a>, <a href="https://developer.themoviedb.org/reference/discover-movie" target="_blank" rel="noreferrer">movie discovery documentation</a>, and <a href="https://developer.themoviedb.org/reference/movie-watch-providers" target="_blank" rel="noreferrer">watch-provider documentation</a> for current source details.
         </p>
+      </section>
+
+      <section className="methodology-section" id="credits">
+        <h2>Credits</h2>
+        <p>
+          TMDB and JustWatch are credited here as required for the prototype
+          source data. Their services do not endorse Worth It?.
+        </p>
+        <SourceAttribution />
       </section>
     </>
   );

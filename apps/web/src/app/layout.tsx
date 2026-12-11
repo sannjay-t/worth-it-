@@ -4,12 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Stream Index — Streaming catalogue intelligence",
-    template: "%s · Stream Index",
+    default: "Worth It? — Streaming catalogue ratings",
+    template: "%s · Worth It?",
   },
   description:
-    "A transparent, country-specific index of streaming catalogues, source ratings, and data coverage.",
-  icons: { icon: "/icon.svg" },
+    "Compare streaming catalogues by country with source ratings, coverage, and freshness shown clearly.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

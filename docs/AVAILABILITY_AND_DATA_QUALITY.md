@@ -2,7 +2,7 @@
 
 ## 1. Product promise
 
-Stream Index reports observed country-specific streaming offers. It must not promise guaranteed playback or instant freshness unless the product can substantiate that exact claim.
+Worth It? reports observed country-specific streaming offers. It must not promise guaranteed playback or instant freshness unless the product can substantiate that exact claim.
 
 Preferred public wording:
 - “Reported available in India”

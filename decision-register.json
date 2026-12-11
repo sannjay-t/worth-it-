@@ -1,6 +1,13 @@
 {
-  "project": "Stream Index",
-  "status": "discovery audit complete; real-feed foundation selected; full multi-source plan recorded; no API credential or production licence configured",
+  "project": "Worth It?",
+  "status": "independent discovery and code audit complete; real-feed foundation selected; no API credential or production licence configured",
+  "previous_working_name": "Stream Index",
+  "repository": {
+    "provider": "GitHub",
+    "full_name": "sannjay-t/worth-it-",
+    "visibility": "private",
+    "default_branch": "main"
+  },
   "workspace_review": {
     "reviewed_on": "2026-12-11",
     "contains_application_source": true,
@@ -10,6 +17,7 @@
   },
   "audit_approval": "Owner explicitly directed implementation to continue with real free feeds and no invented product data. Provider terms must be accepted by the account holder before live requests are made.",
   "confirmed_user_decisions": {
+    "public_project_name": "Worth It?",
     "positioning": "independent ranking index",
     "initial_countries": [
       "IN",
@@ -82,11 +90,11 @@
     "cancelled_show_campaigns": "Defer; later use a separate, moderated campaign feature that does not affect catalogue rankings."
   },
   "blocking_unknowns": [
-    "commercial model",
-    "whether source-native measures are acceptable for the first public score experience",
-    "default catalogue access universe",
-    "launch-critical platforms per country",
-    "acceptable availability staleness window",
-    "whether a global aggregate is wanted after v1"
+    "whether IMDb and Rotten Tomatoes will grant no-cost rights for the requested public display and derived use; current public terms do not establish that permission",
+    "whether the first ranking view should show separate source-native scores or a later validated composite; recommendation is separate source-native views first",
+    "default catalogue access universe for subscription, free, ad-supported, rent, buy, and add-on offers",
+    "launch-critical providers within each enabled country",
+    "acceptable freshness/staleness policy for each source",
+    "whether and how a global aggregate should be defined after country coverage is measured"
   ]
 }

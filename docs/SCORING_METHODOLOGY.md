@@ -74,7 +74,9 @@ Keep separate audience and critics' reception rankings wherever coverage permits
 
 ## 6. Composite score gate
 
-A Stream Index composite may combine audience and critics' reception only after:
+Do not “take the highest” platform average across sources. The source means may use different populations, scales, denominators, title coverage, and rating constructs; a maximum would favor whichever source happens to score higher and would change when one source is missing. Keep source-native leaderboards side by side. A single composite needs an explicit construct and a validated calibration model, not a maximum, a scale conversion, or arbitrary weights.
+
+A Worth It? composite may combine audience and critics' reception only after:
 - Defining the target construct and rationale for weights.
 - Confirming rights for every contributing field and derived score.
 - Calibrating source scales and coverage.

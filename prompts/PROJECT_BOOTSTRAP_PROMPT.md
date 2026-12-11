@@ -1,17 +1,17 @@
-# Stream Index — Project Bootstrap Prompt
+# Worth It? — Project Bootstrap Prompt
 
 This project has completed the discovery audit. The owner has authorized a real, free-feed foundation and explicitly rejected invented product data. Continue from `docs/REAL_DATA_IMPLEMENTATION.md` and the current repository; do not repeat the audit unless assumptions or evidence materially change.
 
 ## Product intent
 
-Build Stream Index: an independent, transparent country-specific streaming catalogue and ranking product. Users compare which services have the best-rated catalogues by country, format, genre, and access type, and can inspect the title evidence behind every result.
+Build Worth It?: an independent, transparent country-specific streaming catalogue and ranking product. Users compare which services have the best-rated catalogues by country, format, genre, and access type, and can inspect the title evidence behind every result.
 
 ## Owner-confirmed direction
 
 - Use real source feeds and real values only. No synthetic titles, rankings, counts, or freshness timestamps in the product UI.
 - Start with a free non-commercial source. Paid providers and infrastructure are not authorized now; consider a paid dependency only if materially needed and ask before any cost or contract.
 - Use India, US, and UK as initial country choices.
-- Show source-native ratings and coverage first. Do not claim IMDb, Rotten Tomatoes, critic consensus, or an approved Stream Index composite unless those fields are licensed and their semantics are confirmed.
+- Show source-native ratings and coverage first. Do not claim IMDb, Rotten Tomatoes, critic consensus, or an approved Worth It? composite unless those fields are licensed and their semantics are confirmed.
 - Genre selection is one at a time. A combined movies+TV genre average must use unique rated titles across both formats; show movie and TV breakdowns separately.
 - Defer period filters to v2, but preserve separate release and availability dates in the future temporal model.
 - Keep cancellation campaigns separate from catalogue rankings; don't turn petition activity into a popularity/quality score.

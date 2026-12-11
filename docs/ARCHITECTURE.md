@@ -18,7 +18,8 @@ Implementation decision for the real-feed foundation and future multi-source sys
 
 - Web and request API: Next.js App Router, React, TypeScript, with server-only route handlers.
 - Domain: typed TypeScript modules, kept separate from UI code. The browser never calculates an official score.
-- External feed: a shared `CatalogueSourceAdapter` contract is implemented in `src/lib/sources/contract.ts`; TMDB is the first adapter in `src/lib/tmdb/adapter.ts`. No credential is in client code and no upstream request is made when configuration is absent. Additional provider adapters remain gated on reviewed terms and measured country/field coverage.
+- External feed: a shared `CatalogueSourceAdapter` contract is implemented in `apps/web/src/lib/sources/contract.ts`; TMDB is the first adapter in `apps/web/src/lib/tmdb/adapter.ts`. No credential is in client code and no upstream request is made when configuration is absent. Additional provider adapters remain gated on reviewed terms and measured country/field coverage.
+- The current adapter is only a prototype boundary for TMDB's combined discovery response. When another source is approved, keep availability, metadata/identity, and rating adapters separate; do not force sources that supply only one data domain into this TMDB-shaped interface.
 - Persistence: deferred until the source's retention/derived-data terms are confirmed and a real sync scope is measured. PostgreSQL is the first candidate for immutable observations and ranking snapshots.
 - Background jobs and cache: deferred until a complete feed and permitted retention path are established. Do not make expensive whole-catalogue ranking calls from a page request.
 - FastAPI: deferred. A second runtime is not justified before the source ingestion workload or Python-specific modeling requires it.

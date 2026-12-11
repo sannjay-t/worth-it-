@@ -1,9 +1,16 @@
-import { isMediaKind, sourceErrorResponse } from "@/lib/tmdb/client";
+import {
+  isMediaKind,
+  isSourceProxyEnabled,
+  sourceErrorResponse,
+  sourceProxyDisabledResponse,
+} from "@/lib/tmdb/client";
 import { tmdbAdapter } from "@/lib/tmdb/adapter";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
+  if (!isSourceProxyEnabled()) return sourceProxyDisabledResponse();
+
   const media = new URL(request.url).searchParams.get("media") ?? "movie";
   if (!isMediaKind(media)) {
     return Response.json(

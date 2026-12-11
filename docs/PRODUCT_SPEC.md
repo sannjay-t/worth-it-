@@ -6,7 +6,7 @@ The owner intends a free public-interest product with no revenue model. The firs
 
 The first public experience is country-specific. A “world” result is deferred until its population and market/title weighting are explicitly defined. “Every streaming service” is not a launch claim: show the exact covered providers and known gaps for each country.
 
-IMDb and Rotten Tomatoes are owner-required priority rating sources. Seek permitted no-cost access first; keep IMDb audience rating/vote count and each Rotten Tomatoes audience/critic metric source-native and clearly attributed. TMDB is a separate prototype signal and must not be presented as a replacement for those requested sources. Until permitted access is confirmed, show a truthful unavailable-source state for IMDb/RT rather than invented values. A single combined Stream Index score still needs a validated model; popularity-weighted quality remains distinct.
+IMDb and Rotten Tomatoes are owner-required priority rating sources. Seek permitted no-cost access first; keep IMDb audience rating/vote count and each Rotten Tomatoes audience/critic metric source-native and clearly attributed. TMDB is a separate prototype signal and must not be presented as a replacement for those requested sources. Until permitted access is confirmed, show a truthful unavailable-source state for IMDb/RT rather than invented values. A single combined Worth It? score still needs a validated model; popularity-weighted quality remains distinct.
 
 The default catalogue offer universe is still an owner decision. Working proposal: compare offers that require no extra per-title payment, report subscription versus ad-supported/free coverage separately, and keep rent/buy and add-on-channel offers outside the default catalogue ranking unless explicitly selected.
 
@@ -88,7 +88,7 @@ Show:
 - Artwork only when rights permit
 - Title name, type, release date/year, runtime, synopsis, genres, external IDs
 - Source-native audience and critic measures, with attribution
-- Stream Index composite only if validated and licensed
+- Worth It? composite only if validated and licensed
 - Country/platform availability offers and offer types
 - Source and last-verified timestamps
 - Original/classification status with evidence where permitted

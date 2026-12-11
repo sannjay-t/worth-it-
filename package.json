@@ -1,5 +1,5 @@
 {
-  "name": "stream-index",
+  "name": "worth-it",
   "private": true,
   "scripts": {
     "dev": "npm --prefix apps/web run dev",

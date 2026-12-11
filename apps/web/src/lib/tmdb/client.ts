@@ -176,6 +176,24 @@ export function hasTmdbCredential(): boolean {
   return Boolean(process.env.TMDB_API_READ_ACCESS_TOKEN?.trim());
 }
 
+export function isSourceProxyEnabled(): boolean {
+  return process.env.NODE_ENV !== "production" || process.env.ENABLE_PUBLIC_SOURCE_PROXY === "true";
+}
+
+export function sourceProxyDisabledResponse(): Response {
+  return Response.json(
+    {
+      status: "unavailable",
+      error: {
+        code: "public_source_proxy_disabled",
+        message:
+          "Source requests are disabled in production until a shared rate limit and abuse controls are configured.",
+      },
+    },
+    { status: 503, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
 function readRetryAfter(value: string | null): number | undefined {
   if (!value) return undefined;
   const seconds = Number(value);

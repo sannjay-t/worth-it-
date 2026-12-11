@@ -1,4 +1,4 @@
-# Stream Index — What We Can and Cannot Promise
+# Worth It? — What We Can and Cannot Promise
 
 **Reviewed:** 11 December 2026  
 **Purpose:** Convert the product idea into claims the service can support, and give each current limit a dependable way to handle it. This is the full can/cannot register and companion calculation review for `CODEX_DISCOVERY_AUDIT.md`.  
@@ -31,7 +31,7 @@
 Some promises cannot be made reliable by adding code. The reliable solution is to narrow the claim and measure the remaining error:
 
 1. **“Every streaming service” → a declared coverage universe.** For each country list included services, offer classes, exclusions, last successful sync, and known gaps. Expand only when source rights and audited coverage pass.
-2. **“Live” → timestamped freshness.** Show when the source updated, when Stream Index ingested it, and whether the scope was complete. If the feed goes stale, preserve the last snapshot but label it stale or provisional.
+2. **“Live” → timestamped freshness.** Show when the source updated, when Worth It? ingested it, and whether the scope was complete. If the feed goes stale, preserve the last snapshot but label it stale or provisional.
 3. **“Actually watchable” → source-reported versus directly checked.** A licensed offer feed supports “reported available,” not playback guarantee. If a lawful direct check is feasible, show it as a separate check with time and limitations; never imply account-specific access when it was not tested.
 4. **“Most accurate catalogue” → audited error rates.** Sample across country, provider size, content type, language, and offer type. Measure matching precision/recall and classification error. Agree thresholds before scoring, publish scope and audit date, and block unsupported rows.
 5. **“One trusted average” → parallel source measures first.** Use each source's native semantics. Only introduce a composite after rights, model calibration, missingness and bias analysis, and rank sensitivity pass.
@@ -102,6 +102,8 @@ Do not advertise a generic confidence interval based on resampling titles from a
 
 The current document is right to reject its earlier example weights as production logic. A normalized 0–100 display scale is not a calibration. RT Tomatometer is positive-review approval, not a 0–10 critic mean; RT's Average of Rated Reviews is a separate metric. IMDb-style numeric audience ratings, RT audience approval, critic approval, critic mean ratings, and popularity are different constructs.
 
+The proposed idea of taking the highest of the IMDb and Rotten Tomatoes platform averages is not a valid cross-source ranking rule. Those averages can have different scales, meanings, title coverage, and missingness. The maximum also rewards whichever source tends to report the larger number. Show separate source-specific rankings first; publish one composite only after a calibrated and validated model supports it.
+
 For a future composite, use licensed source data to define a target construct and source-specific model. Only adjust small-sample title measures if count semantics and sufficient data support a model and its priors are estimated/validated. For critic positive/total counts, a proportion model can be considered if those exact counts are available and licensed; for bounded/ordinal audience ratings, choose a model appropriate to that source's rating distribution. Validate by market, language, genre, format, and title age. Test rank changes under source dropout, missingness assumptions, and plausible model choices. If rankings are unstable, publish source measures and coverage instead of a precise composite rank.
 
 Popularity-weighted quality remains a separate future measure. A formula of `sum(weight × title reception) / sum(weight)` is only a mathematical shell until a licensed attention signal, weight transformation, and cap are validated. A logarithm does not make vote counts from different sites comparable.
@@ -110,10 +112,10 @@ Popularity-weighted quality remains a separate future measure. A formula of `sum
 
 “Free” can mean the code has no licence fee, an API tier is free for a narrow use, or the source data is free to republish. These are not equivalent.
 
-| Layer | Status for Stream Index | Cost/rights conclusion |
+| Layer | Status for Worth It? | Cost/rights conclusion |
 |---|---|---|
 | Next.js, React, FastAPI, PostgreSQL | Open-source software in the proposed stack | No software licence fee for ordinary use under their published open-source licences. Hosting, support, operations, and engineering still cost money. See [Next.js MIT licence](https://github.com/vercel/next.js/blob/canary/license.md), [React package licence](https://github.com/facebook/react/blob/main/packages/react/package.json), [FastAPI licence](https://github.com/fastapi/fastapi), and [PostgreSQL licence](https://www.postgresql.org/about/licence/). |
-| JustWatch partner offers | Contract/partner access | Current public documentation says a partner contract and token are required. It lists locales for IN, US, and GB and daily updates, but no public price or Stream Index rights are confirmed; request a quote and written terms. |
+| JustWatch partner offers | Contract/partner access | Current public documentation says a partner contract and token are required. It lists locales for IN, US, and GB and daily updates, but no public price or Worth It? rights are confirmed; request a quote and written terms. |
 | Watchmode API | Free Developer tier or paid Startup/Business/Enterprise plans | Developer is free for non-commercial use with attribution and up to 3 countries. Public pricing lists Startup at $349/month with 40,000 monthly credits and Business at $599/month with 100,000 credits for commercial use; endpoint costs vary. The plans advertise 54 countries/436 services. Paid terms allow non-image data in the customer's own app but prohibit resale/sharing, limit cache retention to an active subscription, and disclaim data accuracy/completeness/currentness. Confirm India/US/UK provider coverage, expected full-sync credit consumption, and the right to publish derived rankings and retain history after termination. |
 | IMDb public datasets | Free only within stated personal/non-commercial limits | Not a free commercial source for this product. IMDb separately offers content licensing; price and permissions require a quote. |
 | Rotten Tomatoes data | Business proposal/access review | No free commercial integration permission or public rate card confirmed. Fields, price, terms, display, and derivatives need written approval. |

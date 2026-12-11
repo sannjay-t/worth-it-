@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Country = "IN" | "US" | "GB";
 type Media = "movie" | "tv";
@@ -15,7 +15,7 @@ type Provider = {
 type Genre = { id: number; name: string };
 
 type Connection = {
-  status: "credential_missing" | "connected" | "source_error";
+  status: "credential_missing" | "connected" | "source_error" | "unavailable";
   message?: string;
   error?: { code: string; message: string; retry_after_seconds?: number };
   source_fetched_at?: string;
@@ -76,8 +76,12 @@ function formatTimestamp(value: string | undefined): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Timestamp unavailable";
   return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
   }).format(date);
 }
 
@@ -104,14 +108,33 @@ export default function SourceCatalogueBrowser({
   const [isChecking, setIsChecking] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const catalogueRequestId = useRef(0);
+  const catalogueAbortController = useRef<AbortController | null>(null);
+
+  const clearCatalogue = useCallback(() => {
+    catalogueRequestId.current += 1;
+    catalogueAbortController.current?.abort();
+    catalogueAbortController.current = null;
+    setCatalogue(null);
+    setIsLoading(false);
+  }, []);
 
   const loadDirectory = useCallback(async (signal: AbortSignal) => {
+    setConnection(null);
+    setProviders([]);
+    setGenres([]);
+    setDirectoryFetchedAt(undefined);
+    setProviderId("");
+    setError(null);
+    clearCatalogue();
+
     try {
       const connectionResponse = await fetch("/api/v1/connection", {
         cache: "no-store",
         signal,
       });
       const connectionData = await readJson<Connection>(connectionResponse);
+      if (signal.aborted) return;
       setConnection(connectionData);
 
       if (!connectionResponse.ok) {
@@ -142,6 +165,7 @@ export default function SourceCatalogueBrowser({
       const genreData = await readJson<{ genres?: Genre[]; error?: { message: string } }>(
         genreResponse,
       );
+      if (signal.aborted) return;
 
       if (!providerResponse.ok) {
         throw new Error(providerData.error?.message ?? "The provider list could not be loaded.");
@@ -169,7 +193,7 @@ export default function SourceCatalogueBrowser({
     } finally {
       if (!signal.aborted) setIsChecking(false);
     }
-  }, [country, media]);
+  }, [clearCatalogue, country, media]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -179,8 +203,20 @@ export default function SourceCatalogueBrowser({
     return () => controller.abort();
   }, [loadDirectory]);
 
+  useEffect(
+    () => () => {
+      catalogueRequestId.current += 1;
+      catalogueAbortController.current?.abort();
+    },
+    [],
+  );
+
   async function loadCatalogue(nextPage = 1) {
     if (!providerId) return;
+    catalogueAbortController.current?.abort();
+    const controller = new AbortController();
+    catalogueAbortController.current = controller;
+    const requestId = ++catalogueRequestId.current;
     setIsLoading(true);
     setError(null);
 
@@ -196,21 +232,27 @@ export default function SourceCatalogueBrowser({
     try {
       const response = await fetch(`/api/v1/catalogue?${params.toString()}`, {
         cache: "no-store",
+        signal: controller.signal,
       });
       const data = await readJson<CatalogueResponse>(response);
+      if (requestId !== catalogueRequestId.current) return;
       if (!response.ok) {
         throw new Error(data.error?.message ?? "The catalogue page could not be loaded.");
       }
       setCatalogue(data);
       setPage(nextPage);
     } catch (loadError) {
+      if (controller.signal.aborted || requestId !== catalogueRequestId.current) return;
       setError(
         loadError instanceof Error
           ? loadError.message
           : "The catalogue page could not be loaded.",
       );
     } finally {
-      setIsLoading(false);
+      if (requestId === catalogueRequestId.current) {
+        catalogueAbortController.current = null;
+        setIsLoading(false);
+      }
     }
   }
 
@@ -275,7 +317,7 @@ export default function SourceCatalogueBrowser({
                     setCountry(event.target.value as Country);
                     setIsChecking(true);
                     setError(null);
-                    setCatalogue(null);
+                    clearCatalogue();
                   }}
                 >
                   <option value="IN">India</option>
@@ -293,7 +335,7 @@ export default function SourceCatalogueBrowser({
                     setGenreId("");
                     setIsChecking(true);
                     setError(null);
-                    setCatalogue(null);
+                    clearCatalogue();
                   }}
                 >
                   <option value="movie">Movies</option>
@@ -309,7 +351,7 @@ export default function SourceCatalogueBrowser({
                       value={providerId}
                       onChange={(event) => {
                         setProviderId(event.target.value);
-                        setCatalogue(null);
+                        clearCatalogue();
                       }}
                       disabled={!hasDirectory || isChecking || providers.length === 0}
                     >
@@ -330,7 +372,7 @@ export default function SourceCatalogueBrowser({
                       value={offer}
                       onChange={(event) => {
                         setOffer(event.target.value as Offer);
-                        setCatalogue(null);
+                        clearCatalogue();
                       }}
                     >
                       {Object.entries(offerNames).map(([value, label]) => (
@@ -345,7 +387,7 @@ export default function SourceCatalogueBrowser({
                       value={genreId}
                       onChange={(event) => {
                         setGenreId(event.target.value);
-                        setCatalogue(null);
+                        clearCatalogue();
                       }}
                       disabled={!hasDirectory || isChecking}
                     >
@@ -388,7 +430,14 @@ export default function SourceCatalogueBrowser({
             </section>
           ) : null}
 
-          {providerOnly && hasDirectory ? (
+          {providerOnly && isChecking ? (
+            <section className="empty-panel" aria-live="polite">
+              <h2>Loading the provider directory.</h2>
+              <p>The selected country and format are being checked against the source.</p>
+            </section>
+          ) : null}
+
+          {providerOnly && hasDirectory && !isChecking && !error ? (
             <section className="results-toolbar">
               <h2>{countryNames[country]} providers · {media === "movie" ? "Movies" : "TV shows"}</h2>
               <span className="results-meta">
@@ -397,7 +446,7 @@ export default function SourceCatalogueBrowser({
             </section>
           ) : null}
 
-          {providerOnly && hasDirectory ? (
+          {providerOnly && hasDirectory && !isChecking && !error ? (
             providers.length === 0 ? (
               <section className="empty-panel">
                 <h2>No providers were returned for this selection.</h2>
@@ -421,6 +470,13 @@ export default function SourceCatalogueBrowser({
                 </table>
               </div>
             )
+          ) : null}
+
+          {providerOnly && !hasDirectory && !isChecking && !error ? (
+            <section className="empty-panel">
+              <h2>Provider data is not ready.</h2>
+              <p>{connection?.message ?? "The source connection must be checked before provider data can be requested."}</p>
+            </section>
           ) : null}
 
           {!providerOnly && !hasDirectory && !isChecking && !error ? (
@@ -502,12 +558,14 @@ export default function SourceCatalogueBrowser({
                     onClick={() => void loadCatalogue(page - 1)}
                     disabled={page <= 1 || isLoading}
                   >Previous page</button>
-                  <span className="results-meta">{page} / {Math.min(catalogue.pagination.total_pages, 500)}</span>
+                  <span className="results-meta">
+                    {page} / {Math.max(1, Math.min(catalogue.pagination.total_pages, 500))}
+                  </span>
                   <button
                     className="button button-secondary"
                     type="button"
                     onClick={() => void loadCatalogue(page + 1)}
-                    disabled={page >= Math.min(catalogue.pagination.total_pages, 500) || isLoading}
+                    disabled={page >= Math.max(1, Math.min(catalogue.pagination.total_pages, 500)) || isLoading}
                   >Next page</button>
                 </div>
               </div>

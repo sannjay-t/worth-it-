@@ -22,7 +22,7 @@ Use these TMDB API v3 endpoints behind the server:
 - `/genre/movie/list` and `/genre/tv/list` for source-defined genre IDs and names.
 - `/discover/movie` and `/discover/tv` filtered by `watch_region`, a provider ID, an explicit `with_watch_monetization_types` value, and optionally a source genre ID.
 
-Discover results include TMDB's own `vote_average`, `vote_count`, and genre IDs. These are TMDB audience-rating fields. Preserve them as TMDB metrics; do not rename them IMDb, Rotten Tomatoes, critics, or Stream Index consensus. The watch-provider endpoints expose availability by country and access type, but do not provide playback verification or per-offer verification timestamps.
+Discover results include TMDB's own `vote_average`, `vote_count`, and genre IDs. These are TMDB audience-rating fields. Preserve them as TMDB metrics; do not rename them IMDb, Rotten Tomatoes, critics, or Worth It? consensus. The watch-provider endpoints expose availability by country and access type, but do not provide playback verification or per-offer verification timestamps.
 
 ### First displayed metric
 
@@ -38,7 +38,7 @@ This is a descriptive source-native average, not an objectively validated measur
 
 ## Freshness, completeness, and limits
 
-- Record `source_fetched_at` for each successful API response. This is when Stream Index retrieved that response, not when TMDB or JustWatch last changed the underlying record.
+- Record `source_fetched_at` for each successful API response. This is when Worth It? retrieved that response, not when TMDB or JustWatch last changed the underlying record.
 - The current browser makes explicit on-demand source requests and does not poll in the background. “Live” means newly fetched from the API for that user action; it does not mean second-by-second updates or a guaranteed current source record.
 - TMDB explicitly has no SLA. Its public rate-limit guidance says to respect `429` responses and that the approximate upper limit may change. Use bounded concurrency, backoff, and `Retry-After` when supplied.
 - Discover pagination is capped at page 500. A capped, failed, or partial provider/type/country/genre query is incomplete. Preserve the last complete result if storage is allowed, label any visible result stale/incomplete, and never call its count total or assign a definitive rank.

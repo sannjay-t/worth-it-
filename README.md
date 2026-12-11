@@ -1,6 +1,6 @@
-# Stream Index
+# Worth It?
 
-Stream Index is an independent, country-specific guide to streaming catalogues. The product is being built around source evidence: country, provider, offer type, title, source rating, coverage, and retrieval time should be visible before a platform score is published.
+Worth It? is an independent, country-specific guide to streaming catalogues. The product is being built around source evidence: country, provider, offer type, title, source rating, coverage, and retrieval time should be visible before a platform score is published.
 
 ## Current state
 
@@ -10,7 +10,7 @@ The owner intends a free public-interest product with no revenue model. Public d
 
 ## Run locally
 
-Requirements: Node.js and npm. From the repository root:
+Requirements: Node.js 20.9 or newer and npm. From the repository root:
 
 ```bash
 npm install --prefix apps/web

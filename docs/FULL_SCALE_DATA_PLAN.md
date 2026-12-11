@@ -1,4 +1,4 @@
-# Stream Index — Full-Scale Product and Data Plan
+# Worth It? — Full-Scale Product and Data Plan
 
 **Purpose:** Build the user's full multi-source product, not a TMDB-only site. This document translates the conversation into a buildable system and distinguishes what can be measured from what needs a licensed source, owner evidence, or a later release.
 
@@ -8,7 +8,7 @@
 
 ## Product interpretation
 
-Stream Index helps a viewer answer: *Which streaming service has a stronger catalogue for me, in this country, for the kind of content I want?* The answer must show its source, covered offer, title and rated-title counts, evidence volume semantics, data age, and known gaps.
+Worth It? helps a viewer answer: *Which streaming service has a stronger catalogue for me, in this country, for the kind of content I want?* The answer must show its source, covered offer, title and rated-title counts, evidence volume semantics, data age, and known gaps.
 
 The user's intended surface is:
 
@@ -17,8 +17,8 @@ The user's intended surface is:
 - Movie, TV-series, documentary, anime, animation, genre, and original-content discovery. Documentary/anime/animation are cross-cutting facets, not mutually exclusive formats.
 - Original movies, shows, and documentaries as subviews only where the service's original/commissioning claim has dated evidence.
 - Provider and title detail pages with offer-level country availability, source ratings, counts, and the titles behind an eligible ranking.
-- Monthly/annual Stream Index awards produced from frozen, reproducible ranking snapshots.
-- A separate canceled-show renewal area that can link to outside petitions and/or host clearly labelled Stream Index interest votes.
+- Monthly/annual Worth It? awards produced from frozen, reproducible ranking snapshots.
+- A separate canceled-show renewal area that can link to outside petitions and/or host clearly labelled Worth It? interest votes.
 - Current-catalogue rankings first. Period filters by release date or availability date are reserved for v2.
 
 “Every country” is an architecture goal, not a claim that every country has a complete feed on day one. A country is enabled for a ranking only after its provider/offer coverage, permission, completeness and freshness have been measured. Unsupported countries show a specific not-covered state; the system never borrows another country's availability.
@@ -37,8 +37,8 @@ No single public source currently supplies all the data, legal rights, geographi
 | Supplemental title identity/classification | Open or first-party records, after review | Could help reconcile identifiers or support evidenced classification claims | Open data may be incomplete; licences/attribution vary by source and field. It does not replace availability or ratings feeds. | Use only for fields whose provenance, licence, update behavior, and mapping are documented. |
 | Service originals/commissioning | Service press releases, permitted structured metadata, licensed catalogue fields | Evidence that a title was produced, commissioned, co-produced, branded, or exclusively licensed by a service | “Original” is ambiguous and changes by territory/time. Brand treatment alone is not proof of production; cross-country exclusivity differs. | Build a versioned claim taxonomy with cited evidence and valid dates; label unknown instead of inferring. |
 | Cancellation status | Permitted title/status feed plus official service/studio statements | A title's announced or source-reported production status | Status is not the same as the provider's reason, and a series can be complete, ended, on hiatus, or canceled. Sources can conflict. | Store claims, source, observed date, confidence, and correction trail; surface disputed/unknown status. |
-| Renewal petitions and audience interest | External petition link and separate Stream Index votes | External petition destination and/or a measurable poll owned by this product | External petition signature totals may be hidden, stale, non-comparable, or subject to third-party restrictions. Open voting invites bots/brigading. | Separate third-party petitions from first-party votes; do not add either to platform quality ranks. Build abuse controls before public voting. |
-| Stream Index awards | Our own frozen ranking snapshots | Monthly/annual awards derived from the published method | Requires comparable eligible inputs, versioned calculation and correction policy | Award only after the underlying category ranking meets its eligibility gate. This is distinct from awards data supplied by third parties. |
+| Renewal petitions and audience interest | External petition link and separate Worth It? votes | External petition destination and/or a measurable poll owned by this product | External petition signature totals may be hidden, stale, non-comparable, or subject to third-party restrictions. Open voting invites bots/brigading. | Separate third-party petitions from first-party votes; do not add either to platform quality ranks. Build abuse controls before public voting. |
+| Worth It? awards | Our own frozen ranking snapshots | Monthly/annual awards derived from the published method | Requires comparable eligible inputs, versioned calculation and correction policy | Award only after the underlying category ranking meets its eligibility gate. This is distinct from awards data supplied by third parties. |
 
 Published plans, prices, credits, and source statements are volatile and are not a guarantee of coverage. They were checked on 11 December 2026. Re-check current official terms and get written answers before each integration or purchase. No plan, contract, account, or key is being purchased or accepted by this implementation.
 

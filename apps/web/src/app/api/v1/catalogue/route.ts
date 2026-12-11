@@ -3,7 +3,9 @@ import {
   isCountryCode,
   isMediaKind,
   isOfferKind,
+  isSourceProxyEnabled,
   sourceErrorResponse,
+  sourceProxyDisabledResponse,
 } from "@/lib/tmdb/client";
 import { tmdbAdapter } from "@/lib/tmdb/adapter";
 
@@ -23,6 +25,8 @@ function invalidRequest(code: string, message: string) {
 }
 
 export async function GET(request: Request) {
+  if (!isSourceProxyEnabled()) return sourceProxyDisabledResponse();
+
   const query = new URL(request.url).searchParams;
   const country = query.get("country") ?? "IN";
   const media = query.get("media") ?? "movie";

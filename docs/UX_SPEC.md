@@ -30,7 +30,7 @@ An analytical editorial data publication. Reference qualities: the clarity of IM
 ## Main pages
 
 ### Home
-- Explain what Stream Index measures.
+- Explain what Worth It? measures.
 - Current country selection.
 - High-level ranking preview only when a real source response is configured and correctly attributed.
 - Data freshness and methodology access.

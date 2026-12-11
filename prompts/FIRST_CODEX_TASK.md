@@ -2,7 +2,7 @@
 
 **Status: completed for this workspace on 11 December 2026.** The owner has since authorized a real free-feed foundation and explicitly rejected synthetic product UI data. Continue using `docs/REAL_DATA_IMPLEMENTATION.md`; the original synthetic-prototype suggestion below is superseded by that later owner direction.
 
-You are entering an existing product-planning handover for Stream Index. Do not begin implementation immediately.
+You are entering an existing product-planning handover for Worth It?. Do not begin implementation immediately.
 
 ## Read first
 

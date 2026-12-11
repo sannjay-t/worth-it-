@@ -1,4 +1,4 @@
-# Stream Index — Independent Discovery Audit
+# Worth It? — Independent Discovery Audit
 
 **Review date:** 11 December 2026  
 **Status:** Product and data feasibility review; not legal advice, a vendor commitment, or statistical validation.  
@@ -16,7 +16,7 @@ After this audit was delivered, the owner explicitly rejected synthetic product 
 
 The current handover is unusually careful about source rights, availability history, missing data, and score reproducibility. It correctly rejects invented coefficients and “real-time” claims. Its main weakness is that it still reads as if a universal platform score is the natural first output. It is not. Different ratings sources measure different things, their coverage may differ by market and title, and a score over only the rated subset can reward a platform whose unrated catalogue is simply missing from the calculation.
 
-The strongest product definition is therefore **a transparent comparison of country-specific catalogues, with separate reception measures and explicit evidence coverage**. A single Stream Index composite can remain a product goal, but it should be published only after rights, field semantics, coverage, missingness, calibration, and rank sensitivity have been demonstrated. Until then, use source-specific audience and critics' views; do not describe either as an objective measure of quality.
+The strongest product definition is therefore **a transparent comparison of country-specific catalogues, with separate reception measures and explicit evidence coverage**. A single Worth It? composite can remain a product goal, but it should be published only after rights, field semantics, coverage, missingness, calibration, and rank sensitivity have been demonstrated. Until then, use source-specific audience and critics' views; do not describe either as an objective measure of quality.
 
 The most consequential constraints are:
 
@@ -59,7 +59,7 @@ It did not fully resolve whether “worldwide” means an aggregate, omitted non
 | Available | Can be misread as guaranteed playback or subscription inclusion | An offer reported by a named source for a named country, provider, access model, and time; show verification state and last observation |
 | Live / real-time | Implies immediate, complete, playback-confirmed data | Avoid “live” unless upstream behavior is contracted and observed; show source update, ingestion, verification, and ranking timestamps |
 | Overall / worldwide | Ambiguous population and weighting | V1 is one country at a time. Defer a global aggregate until its market/title weighting and interpretation are approved |
-| Quality | Combines craft, critics, audiences, and platform strategy into one claim | Call source-native values audience reception, critics' approval/mean, or a named Stream Index measure. Document any later composite as a model, not fact |
+| Quality | Combines craft, critics, audiences, and platform strategy into one claim | Call source-native values audience reception, critics' approval/mean, or a named Worth It? measure. Document any later composite as a model, not fact |
 | Average | Can mean title-equal, vote-pooled, or source-mixed | For one source-native catalogue mean, begin with the arithmetic mean of eligible unique-title values, with stated exclusions. Keep vote-pooled metrics separate |
 | Popularity | Can be mistaken for quality or inferred from incompatible counts | A distinct attention metric from one licensed signal, or a validated composite; disclose its source and transformation |
 | Review / vote count | Count types and populations differ | Preserve source-specific evidence counts and labels; never add cross-source counts as independent evidence |
@@ -72,13 +72,13 @@ It did not fully resolve whether “worldwide” means an aggregate, omitted non
 
 ## 4. Source-rights feasibility matrix
 
-The review below records public documentation, not permission for Stream Index. “Unknown” means no contract or written vendor response is available in the project. Reviewed 11 December 2026.
+The review below records public documentation, not permission for Worth It?. “Unknown” means no contract or written vendor response is available in the project. Reviewed 11 December 2026.
 
 | Provider | Intended fields and use | Territory / commercial status | Cache, retention, derived scores, public display, attribution | Unresolved items and evidence |
 |---|---|---|---|---|
 | **JustWatch Partner API/data dump** | Country-specific title offers, provider, access type, prices, deep links, identifiers; availability universe for ranking and title pages | Official partner documentation describes products, supported country locales including India (`en_IN`), US (`en_US`) and UK (`en_GB`), and says access follows a concluded contract and partner token. It describes daily data updates, but that is not an SLA or a promise for every provider. Commercial rights for this product are unconfirmed. | Documentation requires a JustWatch link beside availability integrations and describes branded links. Contract determines exact caching/retention, historical use, derived-ranking rights, coverage, permitted display, and termination. | Obtain written territory/provider/offer coverage, completeness definition, source lag, refresh behavior, retention, public display, derivative score, history, pricing, and correction terms. [Partner getting-started documentation](https://apis.justwatch.com/docs/content_partner/) and [API documentation](https://apis.justwatch.com/docs/api/). |
 | **Watchmode API** | Country/provider offers and links; candidate IDs, metadata, rating fields, changes and departures | Official pricing currently lists 54 countries/436 services and commercial Startup ($349/month, 40,000 monthly credits)/Business ($599/month, 100,000 credits) plans; endpoint credit cost varies. Its free Developer plan is non-commercial. Exact IN/US/GB and provider scope must be confirmed. No contract/account has been selected. | Paid terms allow display/combination of non-image data in the customer's app, forbid resale/sharing, permit caching while the subscription is active, and require data to be kept current. Third-party image rights are not included. Terms disclaim complete/current accuracy. Whether derived ranking outputs and historical snapshots may persist after termination needs written confirmation. | Request a country/provider sample, metric provenance, timestamp/completeness definitions, credit cost for a full sync, derived-score permission, termination/deletion treatment, corrections, and service commitments. [Pricing](https://api.watchmode.com/pricing), [API docs](https://api.watchmode.com/docs), [API terms](https://api.watchmode.com/tc). |
-| **IMDb** | Audience rating and vote count; possibly identifiers/metadata; per-title source-native audience measure | Public IMDb datasets are limited to personal, non-commercial use and may not be republished/repurposed as an online database. IMDb separately offers content licensing, but no Stream Index agreement exists. Dataset policy does not establish country-specific rating semantics. | Public dataset terms do not authorize this public/commercial product. Commercial storage, display, cache, retention, historical snapshots, and derived-score use must be in a written licence. Any attribution is licence-specific. | Ask which fields and derived measures can be licensed, in which territories, with what retention and public display rights. [IMDb data-use policy](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX), [commercial content licensing](https://help.imdb.com/article/imdb/general-information/content-licensing/GZGA5HDQ8NE97LVR). |
+| **IMDb** | Audience rating and vote count; possibly identifiers/metadata; per-title source-native audience measure | Public IMDb datasets are limited to personal, non-commercial use and may not be republished/repurposed as an online database. IMDb separately offers content licensing, but no Worth It? agreement exists. Dataset policy does not establish country-specific rating semantics. | Public dataset terms do not authorize this public/commercial product. Commercial storage, display, cache, retention, historical snapshots, and derived-score use must be in a written licence. Any attribution is licence-specific. | Ask which fields and derived measures can be licensed, in which territories, with what retention and public display rights. [IMDb data-use policy](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX), [commercial content licensing](https://help.imdb.com/article/imdb/general-information/content-licensing/GZGA5HDQ8NE97LVR). |
 | **Rotten Tomatoes** | Tomatometer, Popcornmeter, possible critic mean where licensed, and source-defined review/rating counts | Integrating data or trademarks requires a business proposal and access review. Territory, commercial terms, and available fields are not confirmed. | Public licensing instructions require attribution where RT content is displayed and linking scores/reviews back to the corresponding title page. Caching, retention, history, and derived-score use require written terms. | Confirm which metrics/counts are available, whether market-specific measures exist, source update and snapshot rights, commercial price, display/branding/link requirements, and derived use. [RT licensing guidance](https://www.rottentomatoes.com/help_desk/licensing), [RT metric definitions](https://www.rottentomatoes.com/faq). |
 | **TMDB** | Candidate metadata, IDs, and artwork for title identity/display | Free API terms are for non-commercial use with attribution; the FAQ directs commercial projects to a commercial licence. No licence exists. The FAQ also states TMDB does not currently provide an SLA. The API's existence does not establish territory completeness or production use rights. | Commercial caching, retention, artwork, display, and derivative use are not confirmed; must be covered by the commercial agreement. | Request terms for metadata, artwork, matching, retention, public use, derived rankings, and service commitments. [TMDB FAQ](https://developer.themoviedb.org/docs/faq). |
 | **Trakt** | Candidate public title information, ratings, votes, and discovery lists | Current policy allows commercial apps and permits displaying ratings and combining them with other sources inside the app, but forbids bulk harvesting, catalogue mirroring, and supplying datasets/feeds. This product's population-wide catalogue/ranking use may cross that line. Trakt does not establish country-specific availability. | Caching is allowed to support app features but not to build a reusable catalogue mirror; continued use of Trakt-sourced catalogue content after integration ends is restricted. Equivalent attribution is required on an About/credits page; do not imply endorsement. | Do not use as bulk catalogue/rating ingestion for this ranking product without a documented endpoint-specific basis and written clarification where needed. [Trakt API Use Policy](https://developer.trakt.tv/docs/api-use-policy). |
@@ -91,7 +91,7 @@ No source is approved for production ingestion. For each proposed source, mainta
 
 ## 5. Availability feasibility — India, US, UK
 
-**Finding: technically plausible, commercially and operationally unproven.** JustWatch's partner documentation describes an API, data dump, and widget; offers by country; access types including flat-rate/subscription, rent, buy, ads, and free; daily updates; and locales for India, the US, and UK. Partner API access requires a concluded contract and token. Watchmode's public documentation currently advertises 436 services across 54 countries, daily catalogue refreshes, and commercial plans from $349/month; its paid terms permit displaying/combining non-image data in the customer's own application but prohibit resale/sharing and limit caching to an active subscription. These facts make both vendors worth evaluating. Neither vendor's public country/service totals prove that the product's required providers, offer types, fields, update behavior, completeness, or derived/history rights are covered for the contract Stream Index would receive.
+**Finding: technically plausible, commercially and operationally unproven.** JustWatch's partner documentation describes an API, data dump, and widget; offers by country; access types including flat-rate/subscription, rent, buy, ads, and free; daily updates; and locales for India, the US, and UK. Partner API access requires a concluded contract and token. Watchmode's public documentation currently advertises 436 services across 54 countries, daily catalogue refreshes, and commercial plans from $349/month; its paid terms permit displaying/combining non-image data in the customer's own application but prohibit resale/sharing and limit caching to an active subscription. These facts make both vendors worth evaluating. Neither vendor's public country/service totals prove that the product's required providers, offer types, fields, update behavior, completeness, or derived/history rights are covered for the contract Worth It? would receive.
 
 The public documentation's broad headline coverage cannot substitute for a country-by-provider coverage matrix. No sample feed was supplied, so these remain unverified for each launch country:
 
@@ -123,6 +123,7 @@ For TV, decide whether the product unit is a series or season. Do not average ep
 - A generic shrinkage equation is not a statistically defensible adjustment for every source. Use a source-specific model only when licensed inputs, denominator semantics, and calibration data support it.
 - Missing a rating cannot be scored as zero. Dropping unrated titles can make a platform look better or worse depending on source coverage. Catalogue counts and source-specific missingness must be visible.
 - A title bootstrap is not automatically a confidence interval for the complete, finite catalogue. If used, describe the target as title-mix sensitivity unless a justified inference model supports a confidence interval.
+- Taking the highest platform average across IMDb, Rotten Tomatoes, or another source is not a defensible fallback composite. The metrics can differ in scale, construct, coverage, and missingness, and a maximum systematically selects the source with the larger reported values. Keep source-specific leaderboards separate until a calibration study validates a composite.
 
 ### Recommended score rollout
 
@@ -248,7 +249,7 @@ Before commercial public release, demonstrate monitoring and alerting for stale/
 These do not block a local source connector, but they do block a defensible public product. The first three should be answered before commercial release or locking a production scoring interface:
 
 1. **Commercial intent and data budget:** is this intended to become a public revenue-generating product, a non-commercial project, or is that undecided? What licensing budget range can be explored? This determines which sources are viable.
-2. **First public score:** is a v1 with separate source-specific audience and critics' views acceptable while a composite is researched, or is a single combined Stream Index score a launch requirement? Recommendation: accept separate views first.
+2. **First public score:** is a v1 with separate source-specific audience and critics' views acceptable while a composite is researched, or is a single combined Worth It? score a launch requirement? Recommendation: accept separate views first.
 3. **Catalogue universe:** should the default ranking include only included/subscription offers, include no-extra-fee ad-supported/free offers as well, or treat each access type as a separate leaderboard? Recommendation: include included and no-extra-title-fee offers with explicit subtype coverage; separate rent/buy and add-on channels.
 4. **World ranking and renewal campaigns:** should a global aggregation be deferred until a rule is agreed, and should canceled-show petitions remain a later separate feature? Recommendation: defer both from the initial product release.
 
@@ -275,4 +276,59 @@ Other decisions—launch-critical services per country, accepted staleness windo
 - JustWatch, [Content Partner documentation](https://apis.justwatch.com/docs/content_partner/) and [Partner API documentation](https://apis.justwatch.com/docs/api/).
 - Watchmode, [pricing and plans](https://api.watchmode.com/pricing), [API documentation](https://api.watchmode.com/docs), and [API terms](https://api.watchmode.com/tc), including plan use, caching and data accuracy disclaimers.
 
-These links are evidence for the public statements summarized above. They do not establish a contract or legal opinion for Stream Index.
+These links are evidence for the public statements summarized above. They do not establish a contract or legal opinion for Worth It?.
+
+## 16. Independent workspace and code audit
+
+### Product and architecture verdict
+
+The handover interpreted the central idea correctly: a country-specific catalogue comparison that exposes what is included, the metric source, the title population, source coverage, and freshness. The strongest first architecture remains a Next.js/TypeScript modular monolith. It keeps the first slice simple, keeps credentials server-side, and leaves room for a proper ingestion and scoring layer after source rights and retention are known. A second runtime, database, and worker should be added when the product can legally retain complete observations and needs scheduled snapshots—not to make a partially collected feed appear complete.
+
+The latest project name is **Worth It?**. Existing planning docs used “Stream Index” as a working name; it is no longer the public brand.
+
+### What the current application actually does
+
+- Provides static Home, Rankings, Platforms, Explore, Awards, and Methodology pages.
+- Calls TMDB on demand from server-side route handlers when a credential is configured.
+- Lists the country/format provider directory and source genres, and displays one paginated TMDB discovery page with TMDB's own rating and vote-count fields.
+- Keeps source responses out of a database and does not calculate a platform average, ranking, world result, award, or historical trend.
+- Cannot be used to claim that the source returns a complete catalogue or that an offer is playable for a particular account.
+
+The UI is therefore a prototype source browser, not the requested full-scale ranking website. This is a reasonable first slice while data access is unproven, provided the boundary remains explicit.
+
+### Code-level issues found and corrected in this pass
+
+- The home page used a hard-coded “no API credential” message that could be false after deployment. It now states the stable fact that no scores are published and sends readers to the source status page.
+- The home CTA called the browser “live,” which overstated the source contract. It now describes source exploration; fetch times include the reader's time-zone abbreviation.
+- The provider page could briefly keep the previous country's directory visible after changing market, and could describe a failed fetch as an empty directory. It now clears old results, hides the table while loading or after an error, and prevents a superseded catalogue request from overwriting newer filters.
+- The production source API was an unauthenticated proxy to the configured source credential. It is now disabled by default in production. The opt-in flag is not a rate limiter; a shared abuse-control layer must be in place before anyone enables public source routes.
+- The source credit was in the global footer but had no dedicated Credits section. A Credits section now provides a clear attribution location.
+- The generated Next starter favicon and unused public starter icons were removed. The product now uses its own Worth It? icon. Unused Tailwind packages were removed, and the app declares Next.js's minimum Node version.
+
+The current source adapter still represents only TMDB's combined discovery response. Before adding sources with separate availability, metadata, and rating roles, define those interfaces separately rather than bending every source into this initial contract.
+
+### Data-source feasibility verified against current official pages
+
+- **TMDB:** its FAQ says the developer API is free for non-commercial use with attribution, defines commercial projects by revenue purpose, requires its approved logo and notice in an About/Credits area, and says it does not provide an SLA. Its rate-limit page says the historical limit is disabled, approximate upper limits are around 40 requests/second, and limits can change; the app must respect 429 responses. Its JustWatch-powered provider endpoints require JustWatch attribution. These terms support a carefully scoped non-revenue prototype after the account holder accepts the current terms; they do not prove complete catalogue coverage, persistent-retention rights, or playback verification.
+- **IMDb:** the free contributor datasets are restricted to personal/non-commercial usage and may not be republished or repurposed into an online movie database. That blocks this public catalogue product under the free dataset terms even with no revenue. Use only a separately approved licence or keep the IMDb panel unavailable.
+- **Rotten Tomatoes:** the public licensing page requires an integration request for API/feed data and trademarks, with per-location attribution and links to RT title pages. It does not promise a free integration. No RT adapter should be implemented until access and exact field/derived-use terms are approved.
+- **Watchmode:** its current free Developer tier offers 2,500 monthly credits, up to three countries, non-commercial use with attribution, and a 30-day cache limit; stored data must be deleted when the account ends. The terms disclaim completeness/accuracy and do not license third-party images. It is a possible constrained pilot, not proof of full-market coverage.
+- **Trakt:** the current policy allows ratings and combined scores inside an app but prohibits bulk harvesting, catalogue mirroring, and supplying a reusable ranking feed. That policy is not a fit for bulk catalogue scoring without a documented permitted usage path.
+
+Publicly accessible data and a free key are not blanket permission. The user's no-revenue intent is relevant to vendors that define non-commercial by revenue, but it does not override field-specific restrictions such as IMDb's prohibition on turning its free dataset into an online database.
+
+### Scoring decision
+
+The proposed equal-title average is acceptable only as a clearly named descriptive mean of one source's measure among eligible rated titles. It must report the observed catalogue count, rated-title count, source coverage, metric semantics, and completeness. Missing ratings remain missing. The original idea of taking the **highest** of IMDb and Rotten Tomatoes averages is not defensible: the source measures differ, and a maximum selects whichever source reports larger values or has different coverage. Start with separate source-native leaderboards; a composite needs rights, calibration, missingness analysis, and rank-sensitivity evidence.
+
+No scoring formula is currently implemented in the application. The genre rule in the planning docs is sound: calculate directly over unique eligible titles in the selected genre, with movie and series subsets displayed separately. Do not calculate the combined result as the unweighted average of those two sub-averages.
+
+### Go/no-go findings and remaining limits
+
+1. Keep public production source routes closed until a shared rate limiter, bot controls, origin protection, monitoring, and the source-specific permission record are in place. A private repository and disabled source maps do not prevent copying data intentionally delivered to a browser.
+2. Keep ranking endpoints unavailable until complete permitted snapshots exist. On-demand page fetches are not enough to calculate catalogue averages.
+3. Do not build IMDb or Rotten Tomatoes integrations from the free public datasets or website. Seek the actual integration/licence path; if no-cost public display/derivation is not granted, keep those metrics unavailable and use another metric only as a clearly separate source.
+4. Do not add persistent snapshots or historical awards until retention and derived-data rights are confirmed.
+5. Do not call catalogue availability real-time or verified playable. Show the application fetch time and the source's reported scope.
+
+The app has no source credentials, so no live provider call was verified. The baseline `npm run lint` and `npm run typecheck` passed before this code pass; rerun them after the edits. The local dev server started, but the computer-use browser could not connect to the sandbox's localhost address, so visual layout remains unverified in a browser.

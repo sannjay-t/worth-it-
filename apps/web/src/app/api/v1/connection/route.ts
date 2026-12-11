@@ -1,7 +1,9 @@
 import {
   hasTmdbCredential,
+  isSourceProxyEnabled,
   isTmdbGenre,
   requireTmdbRows,
+  sourceProxyDisabledResponse,
   sourceErrorResponse,
   tmdbGet,
 } from "@/lib/tmdb/client";
@@ -9,6 +11,8 @@ import {
 export const runtime = "nodejs";
 
 export async function GET() {
+  if (!isSourceProxyEnabled()) return sourceProxyDisabledResponse();
+
   if (!hasTmdbCredential()) {
     return Response.json(
       {

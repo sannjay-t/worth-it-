@@ -2,7 +2,7 @@
 
 ## Product
 
-**Stream Index** is an independent streaming-platform catalogue intelligence and ranking website. It compares the quality and composition of streaming catalogues by country and provides evidence behind its results.
+**Worth It?** is an independent streaming-platform catalogue intelligence and ranking website. It compares the quality and composition of streaming catalogues by country and provides evidence behind its results.
 
 It is not merely a “where to watch” search engine. Availability is one essential data layer; the product's distinctive value is transparent catalogue analysis and ranking.
 
@@ -25,7 +25,7 @@ Initial markets: India (IN), United States (US), United Kingdom (GB). These are 
 
 ## Positioning
 
-An independent, transparent ranking index. Avoid claims that a score is objective truth. Any future Stream Index composite is a disclosed analytical model based on licensed third-party reception data and country-specific availability observations.
+An independent, transparent ranking index. Avoid claims that a score is objective truth. Any future Worth It? composite is a disclosed analytical model based on licensed third-party reception data and country-specific availability observations.
 
 Until a composite has passed its validation gates, expose source-native audience and critics' measures separately. Describe each output by its source and metric semantics, not as an undifferentiated “average rating.”
 

@@ -8,7 +8,7 @@ const navigation = [
   { href: "/platforms", label: "Platforms" },
   { href: "/explore", label: "Explore" },
   { href: "/awards", label: "Awards" },
-  { href: "/methodology", label: "Methodology" },
+  { href: "/methodology", label: "Methodology / Sources" },
 ];
 
 export default function SiteFrame({ children }: { children: ReactNode }) {
@@ -16,13 +16,13 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
     <div className="site-shell">
       <header className="site-header">
         <div className="header-inner">
-          <Link className="brand" href="/" aria-label="Stream Index home">
+          <Link className="brand" href="/" aria-label="Worth It? home">
             <span className="brand-mark" aria-hidden="true">
-              SI
+              W?
             </span>
             <span className="brand-copy">
-              <span className="brand-name">Stream Index</span>
-              <span className="brand-description">Catalogue intelligence</span>
+              <span className="brand-name">Worth It?</span>
+              <span className="brand-description">Streaming catalogue ratings</span>
             </span>
           </Link>
           <nav className="main-nav" aria-label="Main navigation">
@@ -40,7 +40,7 @@ export default function SiteFrame({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <div className="footer-about">
-            <p className="footer-brand">Stream Index</p>
+            <p className="footer-brand">Worth It?</p>
             <p>
               A country-by-country view of streaming catalogues, the evidence
               behind their ratings, and the limits of the available data.

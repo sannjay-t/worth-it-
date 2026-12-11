@@ -1,4 +1,4 @@
-# Adversarial Review — Stream Index
+# Adversarial Review — Worth It?
 
 **Status:** Earlier independent design review of the proposed product and assistant recommendations. The more recent `CODEX_DISCOVERY_AUDIT.md` and `CAPABILITY_AND_LIMITS.md` extend this review with current source documentation, capability boundaries, calculation review, and paid/free distinctions. Neither is legal advice, a statistical validation report, or confirmation of provider access.
 
@@ -35,14 +35,14 @@ The correct next step is not immediate feature coding. It is a discovery and val
 
 IMDb user rating, Trakt rating, Rotten Tomatoes critic approval, Rotten Tomatoes audience approval, and critic mean scores measure different populations and constructs. They are not interchangeable. A Tomatometer of 90% means 90% of counted critic reviews are positive under RT's criteria; it does not mean critics rated the title 9/10.
 
-A single Stream Index score is a product decision, not a fact discovered by averaging APIs. It requires:
+A single Worth It? score is a product decision, not a fact discovered by averaging APIs. It requires:
 - A stated target construct (e.g. broad audience reception, critical reception, or balanced reception).
 - A source-specific transformation and calibration.
 - A documented policy for missing sources.
 - Validation for language, country, age, genre, format, and popularity biases.
 - Sensitivity analysis showing whether ranks change materially under reasonable alternatives.
 
-**Correction:** Keep source-native measures visible. Initially publish separate Audience Reception and Critics' Reception indicators. Add a composite only after the calibration study passes. If the product insists on a v1 composite, call it an explicitly provisional Stream Index composite and publish its formula and evidence limitations.
+**Correction:** Keep source-native measures visible. Initially publish separate Audience Reception and Critics' Reception indicators. Add a composite only after the calibration study passes. If the product insists on a v1 composite, call it an explicitly provisional Worth It? composite and publish its formula and evidence limitations.
 
 ### 2. Generic Bayesian shrinkage is not one-size-fits-all
 
@@ -139,7 +139,7 @@ Genres are inconsistent across metadata providers. A title can have many genres,
 
 ## Recommended product positioning
 
-Describe Stream Index as an independent, evidence-led catalogue analysis and ranking product. Avoid calling it an authoritative statement of objective film quality. The scores are a transparent model built from licensed third-party evidence and verified catalogue observations.
+Describe Worth It? as an independent, evidence-led catalogue analysis and ranking product. Avoid calling it an authoritative statement of objective film quality. The scores are a transparent model built from licensed third-party evidence and verified catalogue observations.
 
 ## Go / no-go gates
 

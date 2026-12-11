@@ -1,8 +1,8 @@
-# Stream Index — Codex Project Instructions
+# Worth It? — Codex Project Instructions
 
 ## Mission
 
-Build Stream Index: an independent, transparent, country-specific streaming-catalogue intelligence and ranking product. It must answer which services have the strongest catalogues and show the evidence, coverage, availability status, methodology, and data freshness behind every result.
+Build Worth It?: an independent, transparent, country-specific streaming-catalogue intelligence and ranking product. It must answer which services have the strongest catalogues and show the evidence, coverage, availability status, methodology, and data freshness behind every result.
 
 ## Mandatory first step
 

@@ -10,9 +10,9 @@ export default function RankingsPage() {
         <p className="eyebrow">Rankings</p>
         <h1>Evidence before a leaderboard.</h1>
         <p>
-          Stream Index rankings will compare full country-specific catalogues.
-          A single page of source results cannot support a trustworthy platform
-          average, so no ranks or scores are published yet.
+          Rankings will be available only for country, provider, and offer
+          scopes whose source coverage and catalogue completeness pass a
+          published eligibility policy. No ranks or scores are published yet.
         </p>
       </header>
 

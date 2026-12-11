@@ -23,17 +23,17 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <div className="hero-copy">
-          <p className="eyebrow">An independent streaming catalogue index</p>
+          <p className="eyebrow">Independent streaming catalogue research</p>
           <h1>
             Find out what a service does <em>well.</em>
           </h1>
           <p className="hero-description">
-            Compare streaming catalogues by country, genre, and format, with
-            the source data and coverage visible beside every result.
+            See how streaming catalogues compare by country, genre, and format.
+            Every result will show its source, coverage, and freshness.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/explore">
-              Open the live data browser <span aria-hidden="true">↗</span>
+              Explore source data <span aria-hidden="true">↗</span>
             </Link>
             <Link className="text-link" href="/methodology">
               Read how it works
@@ -41,14 +41,15 @@ export default function HomePage() {
           </div>
         </div>
         <aside className="hero-note" aria-label="Current data status">
-          <span className="note-index">DATA STATUS</span>
-          <h2>Source connection required</h2>
+          <span className="note-index">RANKING STATUS</span>
+          <h2>No platform scores yet</h2>
           <p>
-            No API credential is configured in this workspace, so no platform
-            lists, catalogue counts, or ratings are shown yet.
+            Rankings are withheld until their source coverage and complete
+            catalogue scope can be established. Explore shows the current
+            source connection and the records it returns.
           </p>
-          <Link href="/methodology#connect-a-source">
-            Set up the free source <span aria-hidden="true">→</span>
+          <Link href="/explore">
+            Check source status <span aria-hidden="true">→</span>
           </Link>
         </aside>
       </section>
@@ -80,8 +81,9 @@ export default function HomePage() {
           <p className="eyebrow">First source</p>
           <h2>Real catalogues, not sample rows.</h2>
           <p>
-            The first prototype uses TMDB&apos;s free developer API for non-commercial
-            research. Its country-specific streaming offers are powered by
+            The first prototype uses TMDB&apos;s free developer API for the stated
+            non-commercial project, after the account holder accepts its terms.
+            Its country-specific streaming offers are powered by
             JustWatch. The source has no SLA, and its feed does not verify that a
             title will play for a particular account.
           </p>

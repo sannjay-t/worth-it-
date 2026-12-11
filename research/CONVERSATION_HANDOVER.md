@@ -179,7 +179,7 @@ stream-index/
 
 Codex should adapt this to the actual repository rather than blindly create the exact structure.
 
-## Open questions the user has not yet answered
+## Open questions at the time of this handover
 
 - Is this a new repository or an existing project?
 - What is the budget for licensed data and hosting?
@@ -198,3 +198,11 @@ Codex should adapt this to the actual repository rather than blindly create the 
 - Values accuracy, robustness, compatibility, performance, and transparent limitations.
 - Wants the product to be genuinely useful and polished, not just a mock dashboard.
 - Wants Codex to understand the full intent before it starts coding.
+
+## Decisions after this handover
+
+- The public product name is **Worth It?**; earlier project files used Stream Index as a working name.
+- The existing private GitHub repository is `sannjay-t/worth-it-`, on branch `main`.
+- The product is intended to be free and public-interest with no revenue model. Start with no-cost real-data sources and consider paid providers only if materially necessary and explicitly approved.
+- IMDb and Rotten Tomatoes remain priority rating-source requests. Current official documentation does not give blanket free public database permission: IMDb's free dataset terms restrict reuse in online movie databases, while Rotten Tomatoes requires an integration request and does not promise no-cost access. Do not scrape or bypass those limits; show an unavailable-source state until the exact use is approved.
+- The current application is only a source browser. It has no platform ranking calculation or complete catalogue snapshot. Production source API routes are disabled by default until shared rate limiting and abuse controls are in place.
