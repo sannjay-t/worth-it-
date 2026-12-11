@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stream Index
 
-## Getting Started
+Stream Index is an independent, country-specific guide to streaming catalogues. The product is being built around source evidence: country, provider, offer type, title, source rating, coverage, and retrieval time should be visible before a platform score is published.
 
-First, run the development server:
+## Current state
+
+The repository contains the project audit and product decisions, a Next.js application, and a server-side connector for the TMDB developer API. The app has no source credential, so it does not currently fetch or display catalogue values. It does not show invented titles, sample scores, catalogue counts, or awards.
+
+The owner intends a free public-interest product with no revenue model. Public display alone is not automatically commercial under every provider's rules, but each source has its own conditions. The account holder must review and accept TMDB's current terms and configure a token locally. TMDB's watch-provider records are powered by JustWatch and require attribution. This API has no SLA, and the listing is not a playback check. Any future revenue model requires a fresh rights review.
+
+## Run locally
+
+Requirements: Node.js and npm. From the repository root:
 
 ```bash
+npm install --prefix apps/web
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Without a credential, the source browser shows setup guidance and no source values.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To connect the first feed, review [the TMDB API terms and FAQ](https://developer.themoviedb.org/docs/faq), obtain an API Read Access Token through the account, copy `apps/web/.env.example` to `apps/web/.env.local`, add `TMDB_API_READ_ACCESS_TOKEN`, and restart the app. Keep the token on the server; never commit it or paste it into chat.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project documents
 
-## Learn More
+- `docs/CODEX_DISCOVERY_AUDIT.md` — adversarial review, key risks, and phased plan.
+- `docs/CAPABILITY_AND_LIMITS.md` — source feasibility, calculations, and can/cannot claims.
+- `docs/REAL_DATA_IMPLEMENTATION.md` — active real-feed decision, rights, and source limitations.
+- `docs/FULL_SCALE_DATA_PLAN.md` — complete multi-source, multi-country build and data plan.
+- `docs/SCORING_METHODOLOGY.md` — proposed ranking rules; they are not yet approved for publication.
+- `research/CONVERSATION_HANDOVER.md` — consolidated record of the user’s product intent.
 
-To learn more about Next.js, take a look at the following resources:
+## Current feature boundary
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The current browser uses TMDB as its first prototype connector; it is not the planned final source set. Additional adapters and broader country coverage are gated on source-specific terms, actual coverage checks, and any required account credentials. Country and provider directories and one-page title exploration can be fetched from TMDB after setup. Rankings, cross-service averages, awards, persistent catalogue snapshots, historical periods, original-content labels, cancellation/petition tracking, and playback checks are not yet implemented. The app must not calculate a platform score from one incomplete page.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See `apps/web/README.md` for the application architecture and local commands.

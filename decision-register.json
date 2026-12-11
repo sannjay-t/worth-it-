@@ -1,0 +1,92 @@
+{
+  "project": "Stream Index",
+  "status": "discovery audit complete; real-feed foundation selected; full multi-source plan recorded; no API credential or production licence configured",
+  "workspace_review": {
+    "reviewed_on": "2026-12-11",
+    "contains_application_source": true,
+    "is_git_repository": true,
+    "contains_real_catalogue_or_rating_data": false,
+    "production_provider_licences_confirmed": false
+  },
+  "audit_approval": "Owner explicitly directed implementation to continue with real free feeds and no invented product data. Provider terms must be accepted by the account holder before live requests are made.",
+  "confirmed_user_decisions": {
+    "positioning": "independent ranking index",
+    "initial_countries": [
+      "IN",
+      "US",
+      "GB"
+    ],
+    "prototype_first": true,
+    "data_preference": {
+      "product_ui": "Real source data only; no invented titles, ratings, catalogue counts, or live-looking placeholders.",
+      "paid_data_sources_now": false,
+      "free_noncommercial_source_path": "TMDB Developer API with JustWatch-powered watch-provider data, subject to account-holder acceptance of current terms and required attribution.",
+      "revenue_intent": "No revenue model is intended; the product is for the public interest.",
+      "public_noncommercial_use": "Public display is not automatically commercial; each source's terms still govern its own data, caching, attribution, and derived use.",
+      "future_commercial_use": "If revenue is introduced, pause and re-check/obtain field-specific rights before continuing that use."
+    },
+    "source_strategy": "The user requires IMDb and Rotten Tomatoes as priority rating sources and a full multi-source product, not a TMDB-only product. TMDB is only a separate prototype/baseline source, not a substitute for IMDb or RT. Seek approved no-cost access for IMDb and RT; do not scrape or use them beyond their terms. If no free permitted access exists, report that blocker and do not silently replace the requested metrics.",
+    "commercial_licensing_before_public_commercial_launch": true,
+    "genre_leaderboard": {
+      "selection": "one genre",
+      "default_rank_metric": "combined_movies_and_shows",
+      "row_metrics": [
+        "combined_score",
+        "movies_score",
+        "shows_score"
+      ],
+      "counts": [
+        "combined_title_count",
+        "movie_count",
+        "show_count"
+      ]
+    },
+    "period_filter": {
+      "v1": "deferred",
+      "v2": "planned",
+      "date_basis": [
+        "release_date",
+        "availability_date"
+      ]
+    },
+    "freshness": "display actual source timestamps; no unsupported real-time claims"
+  },
+  "not_approved": [
+    "illustrative audience source weights",
+    "illustrative critic/audience composite weights",
+    "generic shrinkage formula for all source types",
+    "fixed minimum catalogue thresholds",
+    "generic bootstrap confidence intervals",
+    "any provider licence or country coverage assumption",
+    "any cross-source composite as a production score",
+    "a global/world ranking aggregation",
+    "the default inclusion rule for ad-supported/free, rent/buy, and add-on offers",
+    "a real catalogue completeness claim or all-services promise",
+    "monthly awards or renewal-petition feature as v1 scope"
+  ],
+  "owner_preferences": {
+    "technology_spend": "Use a free real-data path first. Paid data or infrastructure may be considered only if it is materially necessary and the owner approves the cost.",
+    "paid_contracts_or_subscriptions": "Require explicit owner approval before purchase or acceptance of terms."
+  },
+  "source_candidates_under_review": {
+    "availability": [
+      "JustWatch Partner API/data dump: contract and quote required; country locales include IN/US/GB in public documentation, exact provider scope unconfirmed.",
+      "Watchmode API: public commercial plan starts at USD 349/month; 54 countries advertised, exact IN/US/GB provider scope and derived/history rights unconfirmed."
+    ],
+    "ratings": "Owner-required targets are IMDb audience rating/vote count and Rotten Tomatoes audience/critic metrics, each kept source-native. Seek no-cost access with required permission. TMDB remains a separate interim signal only; it does not replace the requested sources."
+  },
+  "audit_recommendations_not_yet_owner_decisions": {
+    "first_release_score": "Show separate source-native audience and critics' measures; add a composite only after validation.",
+    "country_scope": "Country-specific pages first; defer a world aggregate until an explicit weighting rule is chosen.",
+    "default_offer_universe": "Proposal: no-extra-title-fee offers, with subscription and ad-supported/free coverage shown separately; rent/buy and add-on offers excluded from the default ranking unless approved.",
+    "cancelled_show_campaigns": "Defer; later use a separate, moderated campaign feature that does not affect catalogue rankings."
+  },
+  "blocking_unknowns": [
+    "commercial model",
+    "whether source-native measures are acceptable for the first public score experience",
+    "default catalogue access universe",
+    "launch-critical platforms per country",
+    "acceptable availability staleness window",
+    "whether a global aggregate is wanted after v1"
+  ]
+}
